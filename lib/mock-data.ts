@@ -1,0 +1,67 @@
+import type { Folder, Link } from "@/types";
+
+// TODO: 백엔드/DB 연동 전까지 사용하는 임시 데이터
+export const mockFolders: Folder[] = [
+  { id: 1, name: "개발" },
+  { id: 2, name: "디자인" },
+  { id: 3, name: "읽을거리" },
+  { id: 4, name: "도구" },
+];
+
+export function getFolderById(id: number) {
+  return mockFolders.find((folder) => folder.id === id);
+}
+
+export function getLinksByFolderId(folderId: number) {
+  return mockLinks.filter((link) => link.folderId === folderId);
+}
+
+export const mockLinks: Link[] = [
+  {
+    id: 1,
+    title: "Next.js Docs",
+    url: "https://nextjs.org/docs",
+    description: "Next.js 공식 문서",
+    folderId: 1,
+    createdAt: "2026-12-01",
+  },
+  {
+    id: 2,
+    title: "React",
+    url: "https://react.dev",
+    description: "React 공식 문서와 튜토리얼",
+    folderId: 1,
+    createdAt: "2026-12-03",
+  },
+  {
+    id: 3,
+    title: "Tailwind CSS",
+    url: "https://tailwindcss.com",
+    description: "유틸리티 퍼스트 CSS 프레임워크",
+    folderId: 2,
+    createdAt: "2026-12-05",
+  },
+  {
+    id: 4,
+    title: "Figma",
+    url: "https://www.figma.com",
+    description: "협업 디자인 툴",
+    folderId: 2,
+    createdAt: "2026-12-07",
+  },
+  {
+    id: 5,
+    title: "MDN Web Docs",
+    url: "https://developer.mozilla.org",
+    description: "웹 표준 레퍼런스",
+    folderId: 3,
+    createdAt: "2026-12-10",
+  },
+  {
+    id: 6,
+    title: "GitHub",
+    url: "https://github.com",
+    folderId: 4,
+    createdAt: "2026-12-12",
+  },
+];

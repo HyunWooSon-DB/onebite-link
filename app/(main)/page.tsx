@@ -1,0 +1,12 @@
+import LinkGrid from "@/components/link-grid";
+import PageTitle from "@/components/page-title";
+import { mockLinks } from "@/lib/mock-data";
+
+export default function Home() {
+  return (
+    <>
+      <PageTitle>All</PageTitle>
+      <LinkGrid links={mockLinks} />
+    </>
+  );
+}
