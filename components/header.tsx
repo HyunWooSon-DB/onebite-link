@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NewFolderButton from "@/components/new-folder-button";
 import NewLinkButton from "@/components/new-link-button";
 
 export default function Header() {
@@ -13,7 +14,10 @@ export default function Header() {
         </span>
         한입 링크
       </Link>
-      <NewLinkButton />
+      <div className="flex items-center gap-2">
+        <NewFolderButton />
+        <NewLinkButton />
+      </div>
     </header>
   );
 }

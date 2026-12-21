@@ -8,6 +8,14 @@ export const mockFolders: Folder[] = [
   { id: 4, name: "도구" },
 ];
 
+// TODO: DB 연동 전까지 서버 메모리에만 저장 (서버 재시작 시 초기화)
+export function addFolder(name: string): Folder {
+  const id = Math.max(0, ...mockFolders.map((folder) => folder.id)) + 1;
+  const folder = { id, name };
+  mockFolders.push(folder);
+  return folder;
+}
+
 export function getFolderById(id: number) {
   return mockFolders.find((folder) => folder.id === id);
 }
