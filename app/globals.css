@@ -18,6 +18,7 @@
   --hover-bg-strong: #d6f3f1;
   --sub-accent: #ffd600;
   --error: #f04452;
+  --error-hover: #d93a47;
 
   --shadow-card: 0 1px 6px rgba(0, 0, 0, 0.06);
   --shadow-card-hover: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -68,6 +69,47 @@ body {
 .btn-primary:disabled:hover {
   background: var(--border);
   transform: none;
+}
+
+.btn-danger {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.btn-danger:hover {
+  background: var(--error-hover);
+}
+.btn-danger:active {
+  transform: scale(0.97);
+}
+.btn-danger:disabled,
+.btn-danger:disabled:hover {
+  background: var(--border);
+  transform: none;
+}
+
+/* ---------- 사이드바 폴더 삭제 버튼 ---------- */
+/* 평소엔 숨기고, 폴더에 마우스를 올리거나 키보드로 포커스했을 때만 노출 */
+.folder-delete {
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.folder-item:hover .folder-delete,
+.folder-item:focus-within .folder-delete {
+  opacity: 1;
+}
+.folder-delete:hover {
+  background: #fde8ea;
+  color: var(--error);
+}
+/* 터치 기기는 hover가 없으므로 항상 노출 */
+@media (hover: none) {
+  .folder-delete {
+    opacity: 1;
+  }
 }
 
 /* ---------- 모달 ---------- */

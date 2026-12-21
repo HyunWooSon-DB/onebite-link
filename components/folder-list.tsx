@@ -1,5 +1,5 @@
 import type { Folder } from "@/types";
-import SidebarItem from "@/components/sidebar-item";
+import FolderItem from "@/components/folder-item";
 
 type FolderListProps = {
   folders: Folder[];
@@ -17,7 +17,7 @@ export default function FolderList({ folders }: FolderListProps) {
         <ul className="flex flex-col gap-1">
           {folders.map((folder) => (
             <li key={folder.id}>
-              <SidebarItem label={folder.name} href={`/folder/${folder.id}`} />
+              <FolderItem folder={folder} />
             </li>
           ))}
         </ul>

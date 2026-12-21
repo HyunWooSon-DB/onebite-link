@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { addFolder, mockFolders } from "@/lib/mock-data";
+import { addFolder, mockFolders, removeFolder } from "@/lib/mock-data";
 
 export type CreateFolderState = {
   ok: boolean;
@@ -25,6 +25,20 @@ export async function createFolder(formData: FormData): Promise<CreateFolderStat
 
   addFolder(name);
   // 사이드바가 있는 (main) 레이아웃 전체를 갱신해 새 폴더를 바로 표시
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export type DeleteFolderState = {
+  ok: boolean;
+  error?: string;
+};
+
+export async function deleteFolder(id: number): Promise<DeleteFolderState> {
+  if (!Number.isInteger(id) || !removeFolder(id)) {
+    return { ok: false, error: "폴더를 찾을 수 없어요. 이미 삭제되었을 수 있어요." };
+  }
+
   revalidatePath("/", "layout");
   return { ok: true };
 }

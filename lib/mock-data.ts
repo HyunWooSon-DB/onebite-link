@@ -16,6 +16,18 @@ export function addFolder(name: string): Folder {
   return folder;
 }
 
+// 폴더만 삭제하고, 안에 있던 링크는 "폴더 없음"으로 옮겨 전체 링크에 남긴다
+export function removeFolder(id: number): boolean {
+  const index = mockFolders.findIndex((folder) => folder.id === id);
+  if (index === -1) return false;
+
+  mockFolders.splice(index, 1);
+  for (const link of mockLinks) {
+    if (link.folderId === id) link.folderId = null;
+  }
+  return true;
+}
+
 export function getFolderById(id: number) {
   return mockFolders.find((folder) => folder.id === id);
 }
