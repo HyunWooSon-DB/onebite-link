@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LinkGrid from "@/components/link-grid";
+import LinkGridSkeleton from "@/components/link-grid-skeleton";
 import PageTitle from "@/components/page-title";
 import { getFolderById, getLinksByFolderId, mockFolders } from "@/lib/mock-data";
 
@@ -16,9 +18,7 @@ export async function generateMetadata({
   return { title: folder ? `${folder.name} | 한입 링크` : "한입 링크" };
 }
 
-export default async function FolderPage({
-  params,
-}: PageProps<"/folder/[folderId]">) {
+async function FolderContent({ params }: Pick<PageProps<"/folder/[folderId]">, "params">) {
   const { folderId } = await params;
   const folder = getFolderById(Number(folderId));
 
@@ -29,5 +29,15 @@ export default async function FolderPage({
       <PageTitle>{folder.name}</PageTitle>
       <LinkGrid links={getLinksByFolderId(folder.id)} />
     </>
+  );
+}
+
+export default function FolderPage({ params }: PageProps<"/folder/[folderId]">) {
+  return (
+    // params는 요청 시점에 정해지므로 Suspense 안에서 읽어야
+    // 폴더가 추가·수정되어 페이지를 다시 만들 때도 미리 렌더링이 막히지 않는다
+    <Suspense fallback={<LinkGridSkeleton />}>
+      <FolderContent params={params} />
+    </Suspense>
   );
 }

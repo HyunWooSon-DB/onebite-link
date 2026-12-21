@@ -36,6 +36,14 @@ export function removeFolder(id: number): boolean {
   return true;
 }
 
+// 새 링크는 목록 맨 앞에 추가 (최신순)
+export function addLink(data: Omit<Link, "id" | "createdAt">): Link {
+  const id = Math.max(0, ...mockLinks.map((link) => link.id)) + 1;
+  const link: Link = { ...data, id, createdAt: new Date().toISOString() };
+  mockLinks.unshift(link);
+  return link;
+}
+
 export function getFolderById(id: number) {
   return mockFolders.find((folder) => folder.id === id);
 }

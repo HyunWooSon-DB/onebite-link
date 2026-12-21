@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import type { Folder } from "@/types";
 import Modal from "@/components/modal";
 import { deleteFolder } from "@/lib/actions";
@@ -14,7 +14,6 @@ type DeleteFolderDialogProps = {
 
 export default function DeleteFolderDialog({ folder, open, onClose }: DeleteFolderDialogProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string>();
 
@@ -35,7 +34,8 @@ export default function DeleteFolderDialog({ folder, open, onClose }: DeleteFold
       }
       onClose();
       // 지금 보고 있던 폴더를 지웠다면 전체 링크로 이동
-      if (pathname === `/folder/${folder.id}`) router.replace("/");
+      // (usePathname은 미리 렌더링을 막으므로, 클릭 시점의 주소를 직접 읽음)
+      if (window.location.pathname === `/folder/${folder.id}`) router.replace("/");
     });
   };
 

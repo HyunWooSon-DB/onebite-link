@@ -3,16 +3,18 @@ import FormField from "@/components/form-field";
 
 type FolderSelectProps = {
   folders: Folder[];
+  defaultValue?: string;
 };
 
-export default function FolderSelect({ folders }: FolderSelectProps) {
+export default function FolderSelect({ folders, defaultValue = "" }: FolderSelectProps) {
   return (
     <FormField label="폴더" htmlFor="folderId">
       <div className="relative">
         <select
           id="folderId"
           name="folderId"
-          defaultValue=""
+          key={defaultValue}
+          defaultValue={defaultValue}
           className="field w-full appearance-none rounded-[10px] border border-[var(--border)] bg-[var(--card)] py-3 pr-11 pl-3.5 text-base text-[var(--text)]"
         >
           <option value="">폴더 없음</option>

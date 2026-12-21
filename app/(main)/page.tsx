@@ -5,7 +5,7 @@ import { mockLinks } from "@/lib/mock-data";
 export default function Home() {
   return (
     <>
-      <PageTitle>All</PageTitle>
+      <PageTitle>전체 링크</PageTitle>
       <LinkGrid links={mockLinks} />
     </>
   );

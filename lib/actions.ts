@@ -1,7 +1,17 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { addFolder, mockFolders, removeFolder, renameFolder } from "@/lib/mock-data";
+import { redirect } from "next/navigation";
+import {
+  addFolder,
+  addLink,
+  getFolderById,
+  mockFolders,
+  mockLinks,
+  removeFolder,
+  renameFolder,
+} from "@/lib/mock-data";
+import { fetchOpenGraph, normalizeUrl, OpenGraphError, type OpenGraph } from "@/lib/og";
 
 export type FolderFormState = {
   ok: boolean;
@@ -66,4 +76,64 @@ export async function deleteFolder(id: number): Promise<DeleteFolderState> {
 
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/* ---------------- 링크 ---------------- */
+
+export type CreateLinkState = {
+  error?: string;
+  // 실패 시 입력값을 유지하기 위해 제출한 값을 돌려준다
+  values?: { url: string; folderId: string };
+};
+
+export async function createLink(
+  _prev: CreateLinkState,
+  formData: FormData,
+): Promise<CreateLinkState> {
+  const rawUrl = String(formData.get("url") ?? "");
+  const rawFolderId = String(formData.get("folderId") ?? "");
+  const values = { url: rawUrl, folderId: rawFolderId };
+
+  const folderId = rawFolderId ? Number(rawFolderId) : null;
+  if (folderId !== null && !getFolderById(folderId)) {
+    return { error: "선택한 폴더를 찾을 수 없어요. 다시 선택해 주세요.", values };
+  }
+
+  let og: OpenGraph;
+  try {
+    og = await fetchOpenGraph(rawUrl);
+  } catch (error) {
+    if (!(error instanceof OpenGraphError)) throw error;
+    // 사이트가 봇 접근을 막거나 응답이 느린 경우엔 주소만으로라도 저장
+    if (error.status === 502 || error.status === 504) {
+      const url = normalizeUrl(rawUrl);
+      og = {
+        url: url.href,
+        title: url.hostname.replace(/^www\./, ""),
+        description: null,
+        image: null,
+        siteName: null,
+      };
+    } else {
+      return { error: error.message, values };
+    }
+  }
+
+  // "https://a.com"과 "https://a.com/"처럼 표기만 다른 주소도 같은 링크로 취급
+  const savedUrl = new URL(og.url).href;
+  if (mockLinks.some((link) => URL.canParse(link.url) && new URL(link.url).href === savedUrl)) {
+    return { error: "이미 저장된 링크예요.", values };
+  }
+
+  addLink({
+    url: savedUrl,
+    title: og.title,
+    description: og.description ?? undefined,
+    thumbnail: og.image ?? undefined,
+    folderId,
+  });
+
+  revalidatePath("/", "layout");
+  // redirect는 예외를 던지므로 try/catch 밖에서 호출
+  redirect(folderId === null ? "/" : `/folder/${folderId}`);
 }

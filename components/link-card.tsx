@@ -1,4 +1,5 @@
 import type { Link } from "@/types";
+import LinkThumbnail from "@/components/link-thumbnail";
 
 type LinkCardProps = {
   link: Link;
@@ -20,26 +21,23 @@ export default function LinkCard({ link }: LinkCardProps) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-hover flex h-full flex-col gap-3.5 rounded-[16px] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]"
+      className="card-hover flex h-full flex-col overflow-hidden rounded-[16px] bg-[var(--card)] shadow-[var(--shadow-card)]"
     >
-      <div className="flex items-center gap-3">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--hover-bg)] text-lg font-bold text-[var(--accent)]">
-          {link.title.charAt(0).toUpperCase()}
-        </div>
-        <div className="min-w-0">
-          <h3 className="truncate text-base font-bold text-[var(--text)]">
-            {link.title}
-          </h3>
-          <p className="truncate text-[13px] leading-[1.4] text-[var(--text-sub)]">
-            {hostname}
+      <LinkThumbnail src={link.thumbnail} title={link.title} />
+
+      <div className="flex flex-1 flex-col gap-1.5 p-5">
+        <h3 className="line-clamp-2 text-base leading-[1.4] font-bold text-[var(--text)]">
+          {link.title}
+        </h3>
+        {link.description && (
+          <p className="line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-sub)]">
+            {link.description}
           </p>
-        </div>
-      </div>
-      {link.description && (
-        <p className="line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-sub)]">
-          {link.description}
+        )}
+        <p className="mt-auto truncate pt-1.5 text-[13px] leading-[1.4] font-bold text-[var(--accent)]">
+          {hostname}
         </p>
-      )}
+      </div>
     </a>
   );
 }
