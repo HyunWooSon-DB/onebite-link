@@ -8,9 +8,9 @@ type SidebarProps = {
 
 export default function Sidebar({ folders }: SidebarProps) {
   return (
-    <aside className="w-56 shrink-0 border-r border-stone-200/70 bg-stone-100/60 p-4">
-      <nav className="flex flex-col gap-4">
-        <SidebarItem label="All" href="/" />
+    <aside className="w-60 shrink-0 bg-[var(--card)] px-4 pt-9 shadow-[1px_0_0_rgba(0,0,0,0.06)]">
+      <nav className="flex flex-col gap-7">
+        <SidebarItem label="전체 링크" href="/" />
         <FolderList folders={folders} />
       </nav>
     </aside>

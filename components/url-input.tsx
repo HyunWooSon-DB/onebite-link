@@ -9,7 +9,7 @@ export default function UrlInput() {
         type="url"
         required
         placeholder="https://example.com"
-        className="rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-stone-800 shadow-sm shadow-stone-200/50 outline-none transition-colors placeholder:text-stone-300 focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100"
+        className="field rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 text-base text-[var(--text)]"
       />
     </FormField>
   );

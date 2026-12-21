@@ -3,5 +3,9 @@ type PageTitleProps = {
 };
 
 export default function PageTitle({ children }: PageTitleProps) {
-  return <h1 className="mb-4 text-lg font-semibold text-stone-800">{children}</h1>;
+  return (
+    <h1 className="mb-7 text-[26px] leading-[1.3] font-bold text-[var(--text)]">
+      {children}
+    </h1>
+  );
 }

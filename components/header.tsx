@@ -3,12 +3,12 @@ import NewLinkButton from "@/components/new-link-button";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-stone-200/70 bg-white/80 px-6 backdrop-blur">
+    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between bg-[var(--card)] px-5 shadow-[var(--shadow-nav)]">
       <Link
         href="/"
-        className="flex items-center gap-2 text-xl font-bold tracking-tight text-stone-800"
+        className="link-text flex items-center gap-2 text-[20px] font-bold text-[var(--text)]"
       >
-        <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-300 to-rose-300 text-sm text-white">
+        <span className="flex size-8 items-center justify-center rounded-[10px] bg-[var(--accent-brand)] text-base">
           🔗
         </span>
         한입 링크

@@ -10,10 +10,10 @@ type NewLinkFormProps = {
 export default function NewLinkForm({ folders }: NewLinkFormProps) {
   // TODO: 저장 로직(Server Action) 연결
   return (
-    <form className="flex w-full flex-col gap-5 rounded-2xl border border-stone-200/70 bg-white p-6 shadow-sm shadow-stone-200/50">
+    <form className="flex w-full flex-col gap-5 rounded-[16px] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
       <UrlInput />
       <FolderSelect folders={folders} />
-      <SubmitButton>저장</SubmitButton>
+      <SubmitButton>저장하기</SubmitButton>
     </form>
   );
 }

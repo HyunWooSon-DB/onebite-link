@@ -9,12 +9,9 @@ export const metadata: Metadata = {
 
 export default function NewLinkPage() {
   return (
-    // 헤더(4rem)와 main 상하 패딩(3rem)을 뺀 높이 안에서 가운데 정렬
-    <div className="flex min-h-[calc(100vh-7rem)] items-center justify-center">
-      <div className="w-full max-w-xl">
-        <PageTitle>새 링크</PageTitle>
-        <NewLinkForm folders={mockFolders} />
-      </div>
+    <div className="mx-auto w-full max-w-[640px]">
+      <PageTitle>새 링크 추가</PageTitle>
+      <NewLinkForm folders={mockFolders} />
     </div>
   );
 }

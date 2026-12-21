@@ -16,10 +16,10 @@ export default function SidebarItem({ label, href }: SidebarItemProps) {
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`block w-full truncate rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+      className={`nav-item block w-full truncate rounded-[12px] px-3.5 py-2.5 text-left text-[15px] ${
         active
-          ? "bg-indigo-100 font-medium text-indigo-700"
-          : "text-stone-600 hover:bg-stone-200/60"
+          ? "bg-[var(--hover-bg)] font-bold text-[var(--accent)]"
+          : "font-medium text-[var(--text)]"
       }`}
     >
       {label}

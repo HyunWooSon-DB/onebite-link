@@ -8,7 +8,7 @@ export default function MainLayout({ children }: LayoutProps<"/">) {
       <Header />
       <div className="flex flex-1">
         <Sidebar folders={mockFolders} />
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 px-5 pt-9 pb-12 sm:px-8">{children}</main>
       </div>
     </div>
   );
