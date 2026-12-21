@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import Modal from "@/components/modal";
-import NewFolderForm from "@/components/new-folder-form";
+import FolderForm from "@/components/folder-form";
+import { createFolder } from "@/lib/actions";
+
+const TITLE_ID = "new-folder-title";
 
 export default function NewFolderButton() {
   const [open, setOpen] = useState(false);
@@ -19,8 +22,14 @@ export default function NewFolderButton() {
       </button>
 
       {/* 닫혀 있을 땐 폼을 그리지 않으므로, 열 때마다 입력값·에러가 초기화됨 */}
-      <Modal open={open} onClose={close} labelledBy="new-folder-title">
-        <NewFolderForm onCancel={close} onSuccess={close} />
+      <Modal open={open} onClose={close} labelledBy={TITLE_ID}>
+        <FolderForm
+          title="새 폴더"
+          titleId={TITLE_ID}
+          action={createFolder}
+          onCancel={close}
+          onSuccess={close}
+        />
       </Modal>
     </>
   );

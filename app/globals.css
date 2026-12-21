@@ -88,18 +88,23 @@ body {
   transform: none;
 }
 
-/* ---------- 사이드바 폴더 삭제 버튼 ---------- */
+/* ---------- 사이드바 폴더 수정·삭제 버튼 ---------- */
 /* 평소엔 숨기고, 폴더에 마우스를 올리거나 키보드로 포커스했을 때만 노출 */
-.folder-delete {
+.folder-action {
   opacity: 0;
   transition:
     opacity 0.2s ease,
     background-color 0.2s ease,
     color 0.2s ease;
 }
-.folder-item:hover .folder-delete,
-.folder-item:focus-within .folder-delete {
+.folder-item:hover .folder-action,
+.folder-item:focus-within .folder-action {
   opacity: 1;
+}
+.folder-edit:hover {
+  /* 활성 폴더(연민트 배경) 위에서도 구분되도록 한 단계 진한 민트 */
+  background: var(--hover-bg-strong);
+  color: var(--accent);
 }
 .folder-delete:hover {
   background: #fde8ea;
@@ -107,7 +112,7 @@ body {
 }
 /* 터치 기기는 hover가 없으므로 항상 노출 */
 @media (hover: none) {
-  .folder-delete {
+  .folder-action {
     opacity: 1;
   }
 }
