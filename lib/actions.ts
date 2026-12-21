@@ -9,6 +9,7 @@ import {
   mockFolders,
   mockLinks,
   removeFolder,
+  removeLink,
   renameFolder,
 } from "@/lib/mock-data";
 import { fetchOpenGraph, normalizeUrl, OpenGraphError, type OpenGraph } from "@/lib/og";
@@ -136,4 +137,19 @@ export async function createLink(
   revalidatePath("/", "layout");
   // redirect는 예외를 던지므로 try/catch 밖에서 호출
   redirect(folderId === null ? "/" : `/folder/${folderId}`);
+}
+
+export type DeleteLinkState = {
+  ok: boolean;
+  error?: string;
+};
+
+export async function deleteLink(id: number): Promise<DeleteLinkState> {
+  if (!Number.isInteger(id) || !removeLink(id)) {
+    return { ok: false, error: "링크를 찾을 수 없어요. 이미 삭제되었을 수 있어요." };
+  }
+
+  // 전체 링크·폴더 페이지 목록에서 바로 사라지도록 갱신
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

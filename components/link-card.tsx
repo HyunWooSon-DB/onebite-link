@@ -1,4 +1,5 @@
 import type { Link } from "@/types";
+import LinkCardShell from "@/components/link-card-shell";
 import LinkThumbnail from "@/components/link-thumbnail";
 
 type LinkCardProps = {
@@ -17,27 +18,29 @@ export default function LinkCard({ link }: LinkCardProps) {
   const hostname = getHostname(link.url);
 
   return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="card-hover flex h-full flex-col overflow-hidden rounded-[16px] bg-[var(--card)] shadow-[var(--shadow-card)]"
-    >
-      <LinkThumbnail src={link.thumbnail} title={link.title} />
+    <LinkCardShell link={link}>
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-full flex-col"
+      >
+        <LinkThumbnail src={link.thumbnail} title={link.title} />
 
-      <div className="flex flex-1 flex-col gap-1.5 p-5">
-        <h3 className="line-clamp-2 text-base leading-[1.4] font-bold text-[var(--text)]">
-          {link.title}
-        </h3>
-        {link.description && (
-          <p className="line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-sub)]">
-            {link.description}
+        <div className="flex flex-1 flex-col gap-1.5 p-5">
+          <h3 className="line-clamp-2 text-base leading-[1.4] font-bold text-[var(--text)]">
+            {link.title}
+          </h3>
+          {link.description && (
+            <p className="line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-sub)]">
+              {link.description}
+            </p>
+          )}
+          <p className="mt-auto truncate pt-1.5 text-[13px] leading-[1.4] font-bold text-[var(--accent)]">
+            {hostname}
           </p>
-        )}
-        <p className="mt-auto truncate pt-1.5 text-[13px] leading-[1.4] font-bold text-[var(--accent)]">
-          {hostname}
-        </p>
-      </div>
-    </a>
+        </div>
+      </a>
+    </LinkCardShell>
   );
 }

@@ -144,6 +144,34 @@ body {
   transform: translateY(-2px);
 }
 
+/* ---------- 링크 카드 삭제 버튼 ---------- */
+/* 평소엔 숨기고, 카드에 마우스를 올리거나 키보드로 포커스했을 때만 노출 */
+.link-delete {
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.link-card:hover .link-delete,
+.link-card:focus-within .link-delete {
+  opacity: 1;
+}
+.link-delete:hover {
+  background: #fde8ea;
+  color: var(--error);
+}
+.link-delete:active {
+  transform: scale(0.94);
+}
+/* 터치 기기는 hover가 없으므로 항상 노출 */
+@media (hover: none) {
+  .link-delete {
+    opacity: 1;
+  }
+}
+
 .nav-item {
   transition:
     background-color 0.2s ease,

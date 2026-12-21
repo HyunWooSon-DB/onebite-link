@@ -44,6 +44,14 @@ export function addLink(data: Omit<Link, "id" | "createdAt">): Link {
   return link;
 }
 
+export function removeLink(id: number): boolean {
+  const index = mockLinks.findIndex((link) => link.id === id);
+  if (index === -1) return false;
+
+  mockLinks.splice(index, 1);
+  return true;
+}
+
 export function getFolderById(id: number) {
   return mockFolders.find((folder) => folder.id === id);
 }
