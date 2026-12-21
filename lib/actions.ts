@@ -11,6 +11,7 @@ import {
   removeFolder,
   removeLink,
   renameFolder,
+  updateLinkById,
 } from "@/lib/mock-data";
 import { fetchOpenGraph, normalizeUrl, OpenGraphError, type OpenGraph } from "@/lib/og";
 
@@ -150,6 +151,55 @@ export async function deleteLink(id: number): Promise<DeleteLinkState> {
   }
 
   // 전체 링크·폴더 페이지 목록에서 바로 사라지도록 갱신
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export type UpdateLinkState = {
+  ok: boolean;
+  error?: string;
+  field?: "title" | "description" | "folderId";
+};
+
+const MAX_LINK_TITLE_LENGTH = 200;
+const MAX_LINK_DESCRIPTION_LENGTH = 300;
+
+// 링크의 폴더·제목·설명만 수정 (주소와 썸네일은 그대로)
+export async function updateLink(id: number, formData: FormData): Promise<UpdateLinkState> {
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const rawFolderId = String(formData.get("folderId") ?? "");
+  const folderId = rawFolderId ? Number(rawFolderId) : null;
+
+  if (!title) {
+    return { ok: false, field: "title", error: "제목을 입력해 주세요." };
+  }
+  if (title.length > MAX_LINK_TITLE_LENGTH) {
+    return {
+      ok: false,
+      field: "title",
+      error: `제목은 ${MAX_LINK_TITLE_LENGTH}자 이하로 입력해 주세요.`,
+    };
+  }
+  if (description.length > MAX_LINK_DESCRIPTION_LENGTH) {
+    return {
+      ok: false,
+      field: "description",
+      error: `설명은 ${MAX_LINK_DESCRIPTION_LENGTH}자 이하로 입력해 주세요.`,
+    };
+  }
+  if (folderId !== null && !getFolderById(folderId)) {
+    return { ok: false, field: "folderId", error: "선택한 폴더를 찾을 수 없어요. 다시 선택해 주세요." };
+  }
+
+  const updated =
+    Number.isInteger(id) &&
+    updateLinkById(id, { title, description: description || undefined, folderId });
+  if (!updated) {
+    return { ok: false, error: "링크를 찾을 수 없어요. 이미 삭제되었을 수 있어요." };
+  }
+
+  // 폴더를 옮기면 이전·새 폴더 페이지 모두 바뀌므로 레이아웃 전체를 갱신
   revalidatePath("/", "layout");
   return { ok: true };
 }

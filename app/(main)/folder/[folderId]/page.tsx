@@ -27,7 +27,7 @@ async function FolderContent({ params }: Pick<PageProps<"/folder/[folderId]">, "
   return (
     <>
       <PageTitle>{folder.name}</PageTitle>
-      <LinkGrid links={getLinksByFolderId(folder.id)} />
+      <LinkGrid links={getLinksByFolderId(folder.id)} folders={mockFolders} />
     </>
   );
 }

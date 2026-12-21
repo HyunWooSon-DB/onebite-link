@@ -144,9 +144,9 @@ body {
   transform: translateY(-2px);
 }
 
-/* ---------- 링크 카드 삭제 버튼 ---------- */
+/* ---------- 링크 카드 수정·삭제 버튼 ---------- */
 /* 평소엔 숨기고, 카드에 마우스를 올리거나 키보드로 포커스했을 때만 노출 */
-.link-delete {
+.link-action {
   opacity: 0;
   transition:
     opacity 0.2s ease,
@@ -154,20 +154,24 @@ body {
     color 0.2s ease,
     transform 0.2s ease;
 }
-.link-card:hover .link-delete,
-.link-card:focus-within .link-delete {
+.link-card:hover .link-action,
+.link-card:focus-within .link-action {
   opacity: 1;
+}
+.link-action:active {
+  transform: scale(0.94);
+}
+.link-edit:hover {
+  background: var(--hover-bg);
+  color: var(--accent);
 }
 .link-delete:hover {
   background: #fde8ea;
   color: var(--error);
 }
-.link-delete:active {
-  transform: scale(0.94);
-}
 /* 터치 기기는 hover가 없으므로 항상 노출 */
 @media (hover: none) {
-  .link-delete {
+  .link-action {
     opacity: 1;
   }
 }

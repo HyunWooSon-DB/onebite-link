@@ -1,9 +1,10 @@
-import type { Link } from "@/types";
+import type { Folder, Link } from "@/types";
 import LinkCardShell from "@/components/link-card-shell";
 import LinkThumbnail from "@/components/link-thumbnail";
 
 type LinkCardProps = {
   link: Link;
+  folders: Folder[];
 };
 
 function getHostname(url: string) {
@@ -14,11 +15,11 @@ function getHostname(url: string) {
   }
 }
 
-export default function LinkCard({ link }: LinkCardProps) {
+export default function LinkCard({ link, folders }: LinkCardProps) {
   const hostname = getHostname(link.url);
 
   return (
-    <LinkCardShell link={link}>
+    <LinkCardShell link={link} folders={folders}>
       <a
         href={link.url}
         target="_blank"
